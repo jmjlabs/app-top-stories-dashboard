@@ -1,0 +1,17 @@
+{
+  "name": "@jmjlabs/app-top-stories-dashboard",
+  "version": "1.0.0",
+  "description": "Multi-source technical top-stories aggregator & RSS/JSON intelligence dashboard featuring URL canonicalization, cross-source story deduplication, Hacker News time-decay gravity ranking, and offline stale-while-revalidate caching.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "bun run scripts/build.ts",
+    "test": "bun test",
+    "typecheck": "bunx tsc --noEmit",
+    "lint": "bunx tsc --noEmit"
+  },
+  "devDependencies": {
+    "bun-types": "^1.2.0",
+    "typescript": "^5.7.0"
+  }
+}

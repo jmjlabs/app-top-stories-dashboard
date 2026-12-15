@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>app-top-stories-dashboard | @jmjlabs Deduplicated Tech Intelligence Feed</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge">jmjlabs</span>
+        <h1>app-top-stories-dashboard</h1>
+      </div>
+
+      <div class="top-controls">
+        <button type="button" id="fetch-live-btn" class="btn-primary">Fetch Live HN + Dev.to APIs</button>
+        <button type="button" id="toggle-rss-btn" class="btn-outline">+ Ingest Custom RSS/Atom XML</button>
+        <span id="status-pill" class="status-pill">Snapshot Ready</span>
+      </div>
+    </header>
+
+    <section id="rss-drawer" class="rss-drawer" style="display:none">
+      <div class="drawer-title">PASTE RSS 2.0 OR ATOM 1.0 XML FEED</div>
+      <textarea id="rss-xml-input" rows="5" placeholder="<rss version='2.0'><channel><item><title>...</title><link>...</link></item></channel></rss>"></textarea>
+      <div style="margin-top:0.5rem;display:flex;justify-content:flex-end">
+        <button type="button" id="ingest-rss-btn" class="btn-primary">Parse &amp; Merge Into Clusters</button>
+      </div>
+    </section>
+
+    <section class="filter-bar">
+      <div class="source-tabs" id="source-tabs">
+        <button type="button" data-src="all" class="tab-btn active">All Merged</button>
+        <button type="button" data-src="hackernews" class="tab-btn">Hacker News</button>
+        <button type="button" data-src="lobsters" class="tab-btn">Lobsters</button>
+        <button type="button" data-src="devto" class="tab-btn">Dev.to</button>
+        <button type="button" data-src="rss" class="tab-btn">RSS / Atom</button>
+      </div>
+
+      <div class="filter-inputs">
+        <input id="search-input" type="search" placeholder="Filter titles, domains, or #tags (/)" aria-label="Search Stories" />
+        <select id="sort-select" aria-label="Sort Strategy">
+          <option value="gravity" selected>Rank: Gravity Decay</option>
+          <option value="points">Rank: Total Points</option>
+          <option value="comments">Rank: Discussion Depth</option>
+          <option value="newest">Rank: Most Recent</option>
+        </select>
+        <label class="chk-pill"><input id="saved-only-chk" type="checkbox" /> Saved</label>
+        <label class="chk-pill"><input id="hide-read-chk" type="checkbox" /> Hide Read</label>
+      </div>
+    </section>
+
+    <main id="stories-list" class="stories-list"></main>
+  </div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

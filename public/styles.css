@@ -1,0 +1,211 @@
+:root {
+  --paper: #FAF9F6;
+  --surface: #FFFFFF;
+  --charcoal: #111312;
+  --muted: #4A4F4D;
+  --border: #DCDAD3;
+  --emerald: #1B634B;
+  --emerald-bright: #56C29C;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background-color: var(--paper);
+  color: var(--charcoal);
+  font-family: var(--sans);
+  line-height: 1.5;
+}
+
+.shell {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3.5rem;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--charcoal);
+  margin-bottom: 1.15rem;
+}
+
+.brand { display: flex; align-items: center; gap: 0.6rem; font-family: var(--mono); }
+.brand h1 { font-size: 1.12rem; font-weight: 600; }
+.badge { background: var(--charcoal); color: var(--paper); font-size: 0.74rem; padding: 0.2rem 0.48rem; }
+
+.top-controls { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+
+input, select, textarea, button {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  padding: 0.42rem 0.62rem;
+  border: 1px solid var(--charcoal);
+  background: var(--paper);
+  color: var(--charcoal);
+}
+
+button { cursor: pointer; }
+
+.btn-primary {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: var(--paper);
+  font-weight: 600;
+}
+
+.btn-outline:hover {
+  background: var(--charcoal);
+  color: var(--paper);
+}
+
+.status-pill {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  padding: 0.28rem 0.55rem;
+  border: 1px solid var(--emerald);
+  background: #EAF3EE;
+  color: var(--emerald);
+  font-weight: 600;
+}
+
+.rss-drawer {
+  border: 1px solid var(--charcoal);
+  background: var(--surface);
+  padding: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.drawer-title {
+  font-family: var(--mono);
+  font-size: 0.71rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 0.45rem;
+}
+
+#rss-xml-input { width: 100%; resize: vertical; }
+
+.filter-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-bottom: 1.15rem;
+}
+
+.source-tabs { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+
+.tab-btn.active {
+  background: var(--charcoal);
+  color: var(--emerald-bright);
+  font-weight: 700;
+}
+
+.filter-inputs {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr auto auto;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+@media (max-width: 760px) {
+  .filter-inputs { grid-template-columns: 1fr 1fr; }
+}
+
+.chk-pill {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.38rem 0.55rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.stories-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.story-card {
+  border: 1px solid var(--charcoal);
+  background: var(--surface);
+  padding: 0.9rem 1.05rem;
+  display: grid;
+  grid-template-columns: 38px 1fr auto;
+  gap: 0.8rem;
+  align-items: start;
+}
+
+.story-card.is-read {
+  opacity: 0.66;
+}
+
+.rank-num {
+  font-family: var(--mono);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--muted);
+  padding-top: 0.1rem;
+}
+
+.story-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--charcoal);
+  text-decoration: none;
+}
+
+.story-title:hover { color: var(--emerald); text-decoration: underline; }
+
+.domain-badge {
+  font-family: var(--mono);
+  font-size: 0.73rem;
+  color: var(--muted);
+  margin-left: 0.4rem;
+}
+
+.story-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+  margin-top: 0.4rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.src-badge {
+  border: 1px solid var(--charcoal);
+  padding: 0.08rem 0.38rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--charcoal);
+  background: #F3F1EA;
+  text-decoration: none;
+}
+
+.src-badge.multi {
+  border-color: var(--emerald);
+  background: #EAF3EE;
+  color: var(--emerald);
+}
+
+.save-btn {
+  padding: 0.28rem 0.52rem;
+  font-size: 0.72rem;
+}
+
+.save-btn.saved {
+  background: var(--charcoal);
+  color: var(--emerald-bright);
+}
